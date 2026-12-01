@@ -1,0 +1,118 @@
+{
+  "verification_status": "PASSED (100% consistent)",
+  "discrepancies": [],
+  "raw_files_verified": {
+    "rna": {
+      "file": "HiSeqV2.gz",
+      "features_verified": 20530,
+      "total_samples_verified": 1218,
+      "primary_tumor_01_samples": 1097,
+      "solid_normal_11_samples": 114,
+      "metastatic_06_samples": 7,
+      "other_samples": 0,
+      "unique_primary_patients": 1097,
+      "duplicate_primary_tumor_barcodes": 0,
+      "matches_phase1_report": true
+    },
+    "mirna": {
+      "file": "miRNA_HiSeq_gene.gz",
+      "features_verified": 2238,
+      "total_samples_verified": 832,
+      "primary_tumor_01_samples": 749,
+      "solid_normal_11_samples": 76,
+      "metastatic_06_samples": 7,
+      "other_samples": 0,
+      "unique_primary_patients": 749,
+      "duplicate_primary_tumor_barcodes": 0,
+      "matches_phase1_report": true
+    },
+    "methylation": {
+      "file": "HumanMethylation450.gz",
+      "features_verified": 485577,
+      "total_samples_verified": 888,
+      "primary_tumor_01_samples": 785,
+      "solid_normal_11_samples": 98,
+      "metastatic_06_samples": 5,
+      "other_samples": 0,
+      "unique_primary_patients": 785,
+      "duplicate_primary_tumor_barcodes": 0,
+      "matches_phase1_report": true
+    },
+    "cnv": {
+      "file": "Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz",
+      "features_verified": 24776,
+      "total_samples_verified": 1080,
+      "primary_tumor_01_samples": 1080,
+      "solid_normal_11_samples": 0,
+      "metastatic_06_samples": 0,
+      "other_samples": 0,
+      "unique_primary_patients": 1080,
+      "duplicate_primary_tumor_barcodes": 0,
+      "matches_phase1_report": true
+    }
+  },
+  "clinical_archive_total_patients": 1098,
+  "cohort_intersection_funnel": {
+    "rna_primary_tumors": 1097,
+    "mirna_primary_tumors": 749,
+    "cnv_primary_tumors": 1080,
+    "methylation_primary_tumors": 785,
+    "rna_and_mirna_intersection": 747,
+    "rna_mirna_cnv_3omics_intersection": 741,
+    "all_4omics_intersection": 612,
+    "all_4omics_with_clinical_record": 612
+  },
+  "processed_outputs_verified": {
+    "cohort_4omics_npz_shapes": {
+      "X_rna": [
+        612,
+        2000
+      ],
+      "X_mirna": [
+        612,
+        500
+      ],
+      "X_meth": [
+        612,
+        3000
+      ],
+      "X_cnv": [
+        612,
+        2000
+      ]
+    },
+    "cohort_4omics_nan_counts": {
+      "X_rna": 0,
+      "X_mirna": 0,
+      "X_meth": 0,
+      "X_cnv": 0
+    },
+    "cohort_3omics_npz_shapes": {
+      "X_rna": [
+        741,
+        2000
+      ],
+      "X_mirna": [
+        741,
+        500
+      ],
+      "X_cnv": [
+        741,
+        2000
+      ]
+    },
+    "cohort_3omics_nan_counts": {
+      "X_rna": 0,
+      "X_mirna": 0,
+      "X_cnv": 0
+    },
+    "clinical_4omics_rows": 612,
+    "clinical_4omics_aligned_to_npz": true,
+    "clinical_3omics_rows": 741,
+    "clinical_3omics_aligned_to_npz": true,
+    "survival_4omics_recorded": 611,
+    "survival_4omics_missing": 1,
+    "survival_4omics_zero_days": 7,
+    "survival_4omics_events": 79
+  }
+}

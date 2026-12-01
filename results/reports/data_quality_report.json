@@ -1,0 +1,131 @@
+{
+  "report_title": "TCGA-BRCA Multi-Omics Data Intake & Quality Audit Report",
+  "phase": "Phase 1 - Data Intake and Preprocessing",
+  "timestamp": "2026-11-30 21:52:17",
+  "total_runtime_seconds": 187.9,
+  "system_configuration": {
+    "ram_optimization": "Two-pass streaming probe selection, float32 precision, column filtering during intake",
+    "host_os": "Windows 11",
+    "memory_target": "8 GB RAM compliant"
+  },
+  "raw_datasets_audit": {
+    "rna": {
+      "file": "HiSeqV2.gz",
+      "features": 20530,
+      "total_samples": 1218,
+      "primary_tumors": 1097
+    },
+    "mirna": {
+      "file": "miRNA_HiSeq_gene.gz",
+      "features": 2238,
+      "total_samples": 832,
+      "primary_tumors": 749
+    },
+    "methylation": {
+      "file": "HumanMethylation450.gz",
+      "features": 485577,
+      "total_samples": 888,
+      "primary_tumors": 785
+    },
+    "cnv": {
+      "file": "Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz",
+      "features": 24776,
+      "total_samples": 1080,
+      "primary_tumors": 1080
+    },
+    "clinical": {
+      "file": "clinical.project-tcga-brca.2026-11-30.tar.gz",
+      "total_patients": 1098
+    }
+  },
+  "cohort_harmonization": {
+    "default_4omics_patients": 612,
+    "optional_3omics_patients": 741,
+    "duplicate_tumor_conflicts": 0,
+    "sample_type_used": "Primary Solid Tumor (01)"
+  },
+  "clinical_and_survival": {
+    "total_matched": 612,
+    "vital_status_counts": {
+      "Alive": 533,
+      "Dead": 79
+    },
+    "survival_quality_flags": {
+      "Valid": 604,
+      "Zero_Days": 7,
+      "Missing_Time": 1
+    },
+    "stage_distribution": {
+      "Stage II": 319,
+      "Stage III": 133,
+      "Stage I": 95,
+      "Stage Unknown": 55,
+      "Stage IV": 6,
+      "Stage 0/X": 4
+    },
+    "min_os_days": 0.0,
+    "max_os_days": 6593.0,
+    "zero_days_count": 7,
+    "negative_days_count": 0,
+    "patients_with_recorded_duration": 611,
+    "patients_with_missing_duration": 1,
+    "recorded_duration_percentage": 99.84,
+    "median_observed_time_days_overall": 755.0,
+    "median_observed_followup_days_alive": 720.0,
+    "median_observed_time_to_death_days_deceased": 1048.0,
+    "zero_days_handling_note": "Preserved exactly as 0.0 days. In survival analysis, log-rank and KM fitters handle 0-day events/censoring natively; for hazard models requiring t > 0, an infinitesimal offset of +0.1 day can be applied if needed.",
+    "survival_reporting_note": "Observed median follow-up times are empirical sample medians of available observation times, NOT Kaplan-Meier estimated median overall survival times (which will be computed in Phase 3)."
+  },
+  "modality_preprocessing_summary": {
+    "rna": {
+      "modality": "RNA",
+      "input_genes": 20530,
+      "genes_passing_expression_filter": 18656,
+      "selected_genes_count": 2000,
+      "variance_min_retained": 3.014500856399536,
+      "variance_max_retained": 27.041006088256836,
+      "mean_after_scaling": 3.802231030025638e-10,
+      "std_after_scaling": 1.0
+    },
+    "mirna": {
+      "modality": "miRNA",
+      "input_mirnas": 2238,
+      "mirnas_passing_missing_filter": 1036,
+      "selected_mirnas_count": 500,
+      "imputed_entries_count": 185232,
+      "variance_min_retained": 0.48279038071632385,
+      "variance_max_retained": 8.019804954528809,
+      "mean_after_scaling": 9.365330733146493e-09,
+      "std_after_scaling": 1.0
+    },
+    "methylation": {
+      "modality": "DNA Methylation (450k)",
+      "total_probes_screened": 485577,
+      "selected_probes_count": 3000,
+      "pass1_scan_seconds": 117.52,
+      "total_preprocess_seconds": 151.44,
+      "variance_min_retained": 0.06421034733384703,
+      "variance_max_retained": 0.1362339092949717,
+      "mean_after_scaling": 1.3822044619971052e-09,
+      "std_after_scaling": 1.0
+    },
+    "cnv": {
+      "modality": "CNV (GISTIC2)",
+      "input_genes": 24776,
+      "genes_passing_frequency_filter": 24776,
+      "selected_genes_count": 2000,
+      "alteration_frequency_min": 0.05,
+      "variance_min_retained": 0.5373653769493103,
+      "variance_max_retained": 1.0362893342971802,
+      "mean_after_scaling": -7.877162810920879e-10,
+      "std_after_scaling": 1.0
+    }
+  },
+  "output_artifacts": {
+    "cohort_4omics_data": "data/processed\\cohort_4omics.npz",
+    "cohort_3omics_data": "data/processed\\cohort_3omics.npz",
+    "clinical_4omics_csv": "data/processed\\clinical_4omics.csv",
+    "clinical_3omics_csv": "data/processed\\clinical_3omics.csv",
+    "cohort_metadata_json": "data/interim\\cohort_metadata.json"
+  }
+}

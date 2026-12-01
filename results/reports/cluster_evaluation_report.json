@@ -1,0 +1,1369 @@
+{
+  "report_title": "Multi-Omics Integration and Clustering Evaluation Report",
+  "phase": "Phase 2 - Integration and Clustering",
+  "timestamp": "2026-11-30 22:25:14",
+  "total_runtime_seconds": 264.48,
+  "cohorts": {
+    "primary_4omics_count": 612,
+    "comparison_3omics_count": 741
+  },
+  "modality_pca_summaries": {
+    "RNA": {
+      "modality": "RNA",
+      "input_features": 2000,
+      "n_samples": 612,
+      "n_components_retained": 30,
+      "target_variance_threshold": 0.8,
+      "cumulative_variance_explained": 0.5781,
+      "pc1_variance_ratio": 0.139,
+      "pc2_variance_ratio": 0.0947,
+      "top_5_variance_ratios": [
+        0.139,
+        0.0947,
+        0.0441,
+        0.0407,
+        0.033
+      ],
+      "all_variance_ratios": [
+        0.13899819552898407,
+        0.09468777477741241,
+        0.044053055346012115,
+        0.040727388113737106,
+        0.03296620026230812,
+        0.02288106083869934,
+        0.020652608945965767,
+        0.019061103463172913,
+        0.01617080345749855,
+        0.012692450545728207,
+        0.012188791297376156,
+        0.012026370503008366,
+        0.00941876508295536,
+        0.00884626992046833,
+        0.008382716216146946,
+        0.007528731133788824,
+        0.007194167003035545,
+        0.006690428592264652,
+        0.006420503836125135,
+        0.0060416413471102715,
+        0.0059473952278494835,
+        0.0056685796007514,
+        0.005490780342370272,
+        0.005300960037857294,
+        0.005179785657674074,
+        0.004989957436919212,
+        0.004634833429008722,
+        0.004614492412656546,
+        0.004342550877481699,
+        0.004277280531823635
+      ]
+    },
+    "miRNA": {
+      "modality": "miRNA",
+      "input_features": 500,
+      "n_samples": 612,
+      "n_components_retained": 30,
+      "target_variance_threshold": 0.8,
+      "cumulative_variance_explained": 0.6946,
+      "pc1_variance_ratio": 0.1903,
+      "pc2_variance_ratio": 0.0964,
+      "top_5_variance_ratios": [
+        0.1903,
+        0.0964,
+        0.0687,
+        0.0398,
+        0.0357
+      ],
+      "all_variance_ratios": [
+        0.19029448926448822,
+        0.09635476022958755,
+        0.06871506571769714,
+        0.039760492742061615,
+        0.03568743169307709,
+        0.026429221034049988,
+        0.02374756522476673,
+        0.020850341767072678,
+        0.018342869356274605,
+        0.015314419753849506,
+        0.012047079391777515,
+        0.011968146078288555,
+        0.01158023439347744,
+        0.010721737518906593,
+        0.01005212776362896,
+        0.009587851352989674,
+        0.008648732677102089,
+        0.008273763582110405,
+        0.0077838716097176075,
+        0.0077033317647874355,
+        0.007193971890956163,
+        0.0068694958463311195,
+        0.006685605272650719,
+        0.006507514510303736,
+        0.006189524196088314,
+        0.005856609903275967,
+        0.005699052941054106,
+        0.005454930476844311,
+        0.005199038423597813,
+        0.005064153578132391
+      ]
+    },
+    "Methylation": {
+      "modality": "Methylation",
+      "input_features": 3000,
+      "n_samples": 612,
+      "n_components_retained": 30,
+      "target_variance_threshold": 0.8,
+      "cumulative_variance_explained": 0.5772,
+      "pc1_variance_ratio": 0.2199,
+      "pc2_variance_ratio": 0.0978,
+      "top_5_variance_ratios": [
+        0.2199,
+        0.0978,
+        0.0559,
+        0.0288,
+        0.0207
+      ],
+      "all_variance_ratios": [
+        0.21986716985702515,
+        0.09776168316602707,
+        0.05589728429913521,
+        0.028835071250796318,
+        0.02065124548971653,
+        0.01713877171278,
+        0.015525204129517078,
+        0.012312664650380611,
+        0.009503936395049095,
+        0.008392519317567348,
+        0.007565896026790142,
+        0.006827111821621656,
+        0.006202206015586853,
+        0.005811586044728756,
+        0.005466504488140345,
+        0.005203381646424532,
+        0.005081435665488243,
+        0.0048396168276667595,
+        0.004424585960805416,
+        0.004257264081388712,
+        0.004212547559291124,
+        0.0039791143499314785,
+        0.0037849335931241512,
+        0.003694013925269246,
+        0.0035568843595683575,
+        0.0035086898133158684,
+        0.003384672338142991,
+        0.0033289683051407337,
+        0.0031472239643335342,
+        0.003011236898601055
+      ]
+    },
+    "CNV": {
+      "modality": "CNV",
+      "input_features": 2000,
+      "n_samples": 612,
+      "n_components_retained": 12,
+      "target_variance_threshold": 0.8,
+      "cumulative_variance_explained": 0.8115,
+      "pc1_variance_ratio": 0.2568,
+      "pc2_variance_ratio": 0.1347,
+      "top_5_variance_ratios": [
+        0.2568,
+        0.1347,
+        0.1079,
+        0.0762,
+        0.0496
+      ],
+      "all_variance_ratios": [
+        0.25683680176734924,
+        0.13471008837223053,
+        0.10790828615427017,
+        0.07619873434305191,
+        0.04956818372011185,
+        0.03893137350678444,
+        0.03582967817783356,
+        0.02923392318189144,
+        0.02450094185769558,
+        0.023184586316347122,
+        0.01982606202363968,
+        0.014729914255440235
+      ]
+    }
+  },
+  "integration_summaries": {
+    "early_fusion": {
+      "integration_strategy": "Early Fusion (Weighted Concatenation + Joint PCA)",
+      "modalities": [
+        "RNA",
+        "miRNA",
+        "Methylation",
+        "CNV"
+      ],
+      "n_patients": 612,
+      "total_concatenated_features": 102,
+      "modality_dimensions": {
+        "RNA": 30,
+        "miRNA": 30,
+        "Methylation": 30,
+        "CNV": 12
+      },
+      "modality_weights": {
+        "RNA": 0.18257418583505536,
+        "miRNA": 0.18257418583505536,
+        "Methylation": 0.18257418583505536,
+        "CNV": 0.2886751345948129
+      },
+      "joint_pca_components": 25,
+      "joint_pca_cumulative_variance": 0.9047,
+      "joint_pc1_variance": 0.1956,
+      "joint_pc2_variance": 0.1292,
+      "joint_pc3_variance": 0.0952
+    },
+    "similarity_fusion": {
+      "integration_strategy": "Similarity / Kernel Network Fusion (SNF)",
+      "modalities": [
+        "RNA",
+        "miRNA",
+        "Methylation",
+        "CNV"
+      ],
+      "n_patients": 612,
+      "n_neighbors": 20,
+      "diffusion_iterations": 15,
+      "spectral_components": 20,
+      "top_eigenvalues": [
+        1.0,
+        0.1276,
+        0.0545,
+        0.0382,
+        0.0327
+      ]
+    }
+  },
+  "pam50_validation": {
+    "classifier_name": "Exploratory PAM50-like Nearest-Centroid Subtype Approximation",
+    "citation": "Parker et al. (JCO 2009); Centroids from Perou Lab PAM50 repository",
+    "correlation_metric": "Spearman rank correlation",
+    "normalization_applied": "Gene-wise cohort median centering on log2(RSEM + 1)",
+    "mapped_genes_count": 50,
+    "missing_genes_count": 0,
+    "missing_genes": [],
+    "subtype_distribution": {
+      "LumA": 178,
+      "LumB": 139,
+      "Basal": 125,
+      "Normal": 85,
+      "Her2": 85
+    },
+    "research_disclaimer": "RNA-derived exploratory molecular comparator; not proprietary Prosigna clinical assay and not biological ground truth."
+  },
+  "results_4omics_summary": [
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 2,
+      "silhouette_score": 0.1639,
+      "davies_bouldin": 2.1474,
+      "calinski_harabasz": 104.77,
+      "stability_ari": 0.9519,
+      "pam50_ari": 0.05,
+      "pam50_nmi": 0.0692,
+      "cluster_sizes": {
+        "Cluster_0": 176,
+        "Cluster_1": 436
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 2,
+      "silhouette_score": 0.1232,
+      "davies_bouldin": 2.4025,
+      "calinski_harabasz": 75.36,
+      "stability_ari": 0.7141,
+      "pam50_ari": 0.032,
+      "pam50_nmi": 0.0732,
+      "cluster_sizes": {
+        "Cluster_0": 456,
+        "Cluster_1": 156
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 2,
+      "silhouette_score": 0.1579,
+      "davies_bouldin": 1.9451,
+      "calinski_harabasz": 90.35,
+      "stability_ari": 0.9531,
+      "pam50_ari": 0.029,
+      "pam50_nmi": 0.0772,
+      "cluster_sizes": {
+        "Cluster_0": 493,
+        "Cluster_1": 119
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 2,
+      "silhouette_score": 0.1639,
+      "davies_bouldin": 2.1474,
+      "calinski_harabasz": 104.77,
+      "stability_ari": 0.4125,
+      "pam50_ari": 0.05,
+      "pam50_nmi": 0.0692,
+      "cluster_sizes": {
+        "Cluster_0": 176,
+        "Cluster_1": 436
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 3,
+      "silhouette_score": 0.162,
+      "davies_bouldin": 2.0403,
+      "calinski_harabasz": 96.16,
+      "stability_ari": 0.9529,
+      "pam50_ari": 0.2211,
+      "pam50_nmi": 0.2893,
+      "cluster_sizes": {
+        "Cluster_0": 331,
+        "Cluster_1": 164,
+        "Cluster_2": 117
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 3,
+      "silhouette_score": 0.1307,
+      "davies_bouldin": 2.2066,
+      "calinski_harabasz": 73.69,
+      "stability_ari": 0.6787,
+      "pam50_ari": 0.1274,
+      "pam50_nmi": 0.2587,
+      "cluster_sizes": {
+        "Cluster_0": 368,
+        "Cluster_1": 156,
+        "Cluster_2": 88
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 3,
+      "silhouette_score": 0.156,
+      "davies_bouldin": 2.084,
+      "calinski_harabasz": 87.01,
+      "stability_ari": 0.8884,
+      "pam50_ari": 0.1748,
+      "pam50_nmi": 0.2951,
+      "cluster_sizes": {
+        "Cluster_0": 384,
+        "Cluster_1": 120,
+        "Cluster_2": 108
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 3,
+      "silhouette_score": 0.1619,
+      "davies_bouldin": 2.0413,
+      "calinski_harabasz": 96.1,
+      "stability_ari": 0.6017,
+      "pam50_ari": 0.2064,
+      "pam50_nmi": 0.2713,
+      "cluster_sizes": {
+        "Cluster_0": 113,
+        "Cluster_1": 334,
+        "Cluster_2": 165
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 4,
+      "silhouette_score": 0.1409,
+      "davies_bouldin": 2.2515,
+      "calinski_harabasz": 82.96,
+      "stability_ari": 0.9294,
+      "pam50_ari": 0.2237,
+      "pam50_nmi": 0.27,
+      "cluster_sizes": {
+        "Cluster_0": 101,
+        "Cluster_1": 243,
+        "Cluster_2": 138,
+        "Cluster_3": 130
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 4,
+      "silhouette_score": 0.1144,
+      "davies_bouldin": 2.4752,
+      "calinski_harabasz": 66.19,
+      "stability_ari": 0.541,
+      "pam50_ari": 0.1805,
+      "pam50_nmi": 0.2579,
+      "cluster_sizes": {
+        "Cluster_0": 249,
+        "Cluster_1": 156,
+        "Cluster_2": 88,
+        "Cluster_3": 119
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 4,
+      "silhouette_score": 0.1227,
+      "davies_bouldin": 2.033,
+      "calinski_harabasz": 70.64,
+      "stability_ari": 0.7322,
+      "pam50_ari": 0.1753,
+      "pam50_nmi": 0.2963,
+      "cluster_sizes": {
+        "Cluster_0": 352,
+        "Cluster_1": 104,
+        "Cluster_2": 120,
+        "Cluster_3": 36
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 4,
+      "silhouette_score": 0.141,
+      "davies_bouldin": 2.2521,
+      "calinski_harabasz": 82.93,
+      "stability_ari": 0.7216,
+      "pam50_ari": 0.2139,
+      "pam50_nmi": 0.2609,
+      "cluster_sizes": {
+        "Cluster_0": 245,
+        "Cluster_1": 98,
+        "Cluster_2": 140,
+        "Cluster_3": 129
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 5,
+      "silhouette_score": 0.1424,
+      "davies_bouldin": 2.1346,
+      "calinski_harabasz": 72.83,
+      "stability_ari": 0.9035,
+      "pam50_ari": 0.1944,
+      "pam50_nmi": 0.2476,
+      "cluster_sizes": {
+        "Cluster_0": 68,
+        "Cluster_1": 89,
+        "Cluster_2": 120,
+        "Cluster_3": 218,
+        "Cluster_4": 117
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 5,
+      "silhouette_score": 0.1145,
+      "davies_bouldin": 2.3096,
+      "calinski_harabasz": 60.71,
+      "stability_ari": 0.5766,
+      "pam50_ari": 0.1837,
+      "pam50_nmi": 0.2516,
+      "cluster_sizes": {
+        "Cluster_0": 156,
+        "Cluster_1": 119,
+        "Cluster_2": 88,
+        "Cluster_3": 199,
+        "Cluster_4": 50
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 5,
+      "silhouette_score": 0.1127,
+      "davies_bouldin": 2.2638,
+      "calinski_harabasz": 66.14,
+      "stability_ari": 0.6707,
+      "pam50_ari": 0.2208,
+      "pam50_nmi": 0.2931,
+      "cluster_sizes": {
+        "Cluster_0": 183,
+        "Cluster_1": 112,
+        "Cluster_2": 177,
+        "Cluster_3": 34,
+        "Cluster_4": 106
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 5,
+      "silhouette_score": 0.1428,
+      "davies_bouldin": 2.1319,
+      "calinski_harabasz": 72.77,
+      "stability_ari": 0.7672,
+      "pam50_ari": 0.1936,
+      "pam50_nmi": 0.247,
+      "cluster_sizes": {
+        "Cluster_0": 124,
+        "Cluster_1": 118,
+        "Cluster_2": 217,
+        "Cluster_3": 64,
+        "Cluster_4": 89
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 6,
+      "silhouette_score": 0.1348,
+      "davies_bouldin": 2.0648,
+      "calinski_harabasz": 64.92,
+      "stability_ari": 0.7037,
+      "pam50_ari": 0.1798,
+      "pam50_nmi": 0.2334,
+      "cluster_sizes": {
+        "Cluster_0": 103,
+        "Cluster_1": 86,
+        "Cluster_2": 115,
+        "Cluster_3": 64,
+        "Cluster_4": 58,
+        "Cluster_5": 186
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 6,
+      "silhouette_score": 0.1217,
+      "davies_bouldin": 2.1867,
+      "calinski_harabasz": 57.91,
+      "stability_ari": 0.5826,
+      "pam50_ari": 0.1827,
+      "pam50_nmi": 0.2447,
+      "cluster_sizes": {
+        "Cluster_0": 88,
+        "Cluster_1": 119,
+        "Cluster_2": 101,
+        "Cluster_3": 199,
+        "Cluster_4": 50,
+        "Cluster_5": 55
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 6,
+      "silhouette_score": 0.0902,
+      "davies_bouldin": 2.1428,
+      "calinski_harabasz": 58.23,
+      "stability_ari": 0.6961,
+      "pam50_ari": 0.2207,
+      "pam50_nmi": 0.2866,
+      "cluster_sizes": {
+        "Cluster_0": 107,
+        "Cluster_1": 151,
+        "Cluster_2": 114,
+        "Cluster_3": 30,
+        "Cluster_4": 34,
+        "Cluster_5": 176
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 6,
+      "silhouette_score": 0.1334,
+      "davies_bouldin": 2.2528,
+      "calinski_harabasz": 60.89,
+      "stability_ari": 0.8079,
+      "pam50_ari": 0.1899,
+      "pam50_nmi": 0.2501,
+      "cluster_sizes": {
+        "Cluster_0": 120,
+        "Cluster_1": 87,
+        "Cluster_2": 17,
+        "Cluster_3": 64,
+        "Cluster_4": 214,
+        "Cluster_5": 110
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 7,
+      "silhouette_score": 0.1391,
+      "davies_bouldin": 2.0783,
+      "calinski_harabasz": 59.85,
+      "stability_ari": 0.6855,
+      "pam50_ari": 0.182,
+      "pam50_nmi": 0.2379,
+      "cluster_sizes": {
+        "Cluster_0": 89,
+        "Cluster_1": 52,
+        "Cluster_2": 63,
+        "Cluster_3": 85,
+        "Cluster_4": 184,
+        "Cluster_5": 55,
+        "Cluster_6": 84
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 7,
+      "silhouette_score": 0.1235,
+      "davies_bouldin": 2.162,
+      "calinski_harabasz": 52.78,
+      "stability_ari": 0.5935,
+      "pam50_ari": 0.1409,
+      "pam50_nmi": 0.2379,
+      "cluster_sizes": {
+        "Cluster_0": 119,
+        "Cluster_1": 199,
+        "Cluster_2": 101,
+        "Cluster_3": 58,
+        "Cluster_4": 50,
+        "Cluster_5": 55,
+        "Cluster_6": 30
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 7,
+      "silhouette_score": 0.0758,
+      "davies_bouldin": 2.0844,
+      "calinski_harabasz": 52.89,
+      "stability_ari": 0.7112,
+      "pam50_ari": 0.2146,
+      "pam50_nmi": 0.2827,
+      "cluster_sizes": {
+        "Cluster_0": 163,
+        "Cluster_1": 112,
+        "Cluster_2": 103,
+        "Cluster_3": 27,
+        "Cluster_4": 30,
+        "Cluster_5": 143,
+        "Cluster_6": 34
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 7,
+      "silhouette_score": 0.1059,
+      "davies_bouldin": 2.2623,
+      "calinski_harabasz": 59.22,
+      "stability_ari": 0.8402,
+      "pam50_ari": 0.1779,
+      "pam50_nmi": 0.2503,
+      "cluster_sizes": {
+        "Cluster_0": 83,
+        "Cluster_1": 84,
+        "Cluster_2": 57,
+        "Cluster_3": 109,
+        "Cluster_4": 58,
+        "Cluster_5": 80,
+        "Cluster_6": 141
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "K-Means",
+      "k": 8,
+      "silhouette_score": 0.0936,
+      "davies_bouldin": 2.1191,
+      "calinski_harabasz": 55.93,
+      "stability_ari": 0.6475,
+      "pam50_ari": 0.1804,
+      "pam50_nmi": 0.2513,
+      "cluster_sizes": {
+        "Cluster_0": 82,
+        "Cluster_1": 96,
+        "Cluster_2": 52,
+        "Cluster_3": 81,
+        "Cluster_4": 91,
+        "Cluster_5": 57,
+        "Cluster_6": 53,
+        "Cluster_7": 100
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Hierarchical (ward)",
+      "k": 8,
+      "silhouette_score": 0.1222,
+      "davies_bouldin": 2.2226,
+      "calinski_harabasz": 49.25,
+      "stability_ari": 0.5897,
+      "pam50_ari": 0.1452,
+      "pam50_nmi": 0.2404,
+      "cluster_sizes": {
+        "Cluster_0": 199,
+        "Cluster_1": 50,
+        "Cluster_2": 101,
+        "Cluster_3": 58,
+        "Cluster_4": 47,
+        "Cluster_5": 55,
+        "Cluster_6": 30,
+        "Cluster_7": 72
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Spectral",
+      "k": 8,
+      "silhouette_score": 0.0692,
+      "davies_bouldin": 2.0223,
+      "calinski_harabasz": 48.97,
+      "stability_ari": 0.7228,
+      "pam50_ari": 0.2267,
+      "pam50_nmi": 0.2981,
+      "cluster_sizes": {
+        "Cluster_0": 135,
+        "Cluster_1": 102,
+        "Cluster_2": 141,
+        "Cluster_3": 112,
+        "Cluster_4": 30,
+        "Cluster_5": 34,
+        "Cluster_6": 24,
+        "Cluster_7": 34
+      }
+    },
+    {
+      "strategy": "Early_Fusion",
+      "algorithm": "Consensus",
+      "k": 8,
+      "silhouette_score": 0.0905,
+      "davies_bouldin": 2.1308,
+      "calinski_harabasz": 55.66,
+      "stability_ari": 0.8617,
+      "pam50_ari": 0.1842,
+      "pam50_nmi": 0.2505,
+      "cluster_sizes": {
+        "Cluster_0": 79,
+        "Cluster_1": 81,
+        "Cluster_2": 53,
+        "Cluster_3": 94,
+        "Cluster_4": 58,
+        "Cluster_5": 79,
+        "Cluster_6": 54,
+        "Cluster_7": 114
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 2,
+      "silhouette_score": 0.0557,
+      "davies_bouldin": 4.2594,
+      "calinski_harabasz": 33.15,
+      "stability_ari": 0.1903,
+      "pam50_ari": 0.1669,
+      "pam50_nmi": 0.2394,
+      "cluster_sizes": {
+        "Cluster_0": 337,
+        "Cluster_1": 275
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 2,
+      "silhouette_score": 0.0638,
+      "davies_bouldin": 3.3381,
+      "calinski_harabasz": 35.21,
+      "stability_ari": 0.8362,
+      "pam50_ari": 0.188,
+      "pam50_nmi": 0.3355,
+      "cluster_sizes": {
+        "Cluster_0": 478,
+        "Cluster_1": 134
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 2,
+      "silhouette_score": 0.0432,
+      "davies_bouldin": 1.4873,
+      "calinski_harabasz": 13.72,
+      "stability_ari": 0.4435,
+      "pam50_ari": -0.0035,
+      "pam50_nmi": 0.0143,
+      "cluster_sizes": {
+        "Cluster_0": 597,
+        "Cluster_1": 15
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 2,
+      "silhouette_score": 0.0536,
+      "davies_bouldin": 4.0269,
+      "calinski_harabasz": 33.13,
+      "stability_ari": 0.4586,
+      "pam50_ari": 0.127,
+      "pam50_nmi": 0.1725,
+      "cluster_sizes": {
+        "Cluster_0": 209,
+        "Cluster_1": 403
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 3,
+      "silhouette_score": 0.0805,
+      "davies_bouldin": 3.4589,
+      "calinski_harabasz": 36.68,
+      "stability_ari": 0.4494,
+      "pam50_ari": 0.2368,
+      "pam50_nmi": 0.3434,
+      "cluster_sizes": {
+        "Cluster_0": 321,
+        "Cluster_1": 197,
+        "Cluster_2": 94
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 3,
+      "silhouette_score": 0.0691,
+      "davies_bouldin": 3.8999,
+      "calinski_harabasz": 30.29,
+      "stability_ari": 0.6496,
+      "pam50_ari": 0.2236,
+      "pam50_nmi": 0.3167,
+      "cluster_sizes": {
+        "Cluster_0": 165,
+        "Cluster_1": 134,
+        "Cluster_2": 313
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 3,
+      "silhouette_score": 0.0601,
+      "davies_bouldin": 2.3574,
+      "calinski_harabasz": 26.21,
+      "stability_ari": 0.9095,
+      "pam50_ari": 0.1372,
+      "pam50_nmi": 0.3259,
+      "cluster_sizes": {
+        "Cluster_0": 498,
+        "Cluster_1": 99,
+        "Cluster_2": 15
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 3,
+      "silhouette_score": 0.073,
+      "davies_bouldin": 3.2563,
+      "calinski_harabasz": 35.25,
+      "stability_ari": 0.6006,
+      "pam50_ari": 0.1958,
+      "pam50_nmi": 0.3379,
+      "cluster_sizes": {
+        "Cluster_0": 386,
+        "Cluster_1": 96,
+        "Cluster_2": 130
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 4,
+      "silhouette_score": 0.092,
+      "davies_bouldin": 3.2213,
+      "calinski_harabasz": 35.7,
+      "stability_ari": 0.3893,
+      "pam50_ari": 0.2273,
+      "pam50_nmi": 0.3438,
+      "cluster_sizes": {
+        "Cluster_0": 232,
+        "Cluster_1": 163,
+        "Cluster_2": 123,
+        "Cluster_3": 94
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 4,
+      "silhouette_score": 0.0714,
+      "davies_bouldin": 3.2546,
+      "calinski_harabasz": 26.85,
+      "stability_ari": 0.535,
+      "pam50_ari": 0.2176,
+      "pam50_nmi": 0.3127,
+      "cluster_sizes": {
+        "Cluster_0": 313,
+        "Cluster_1": 134,
+        "Cluster_2": 142,
+        "Cluster_3": 23
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 4,
+      "silhouette_score": 0.0644,
+      "davies_bouldin": 2.1803,
+      "calinski_harabasz": 23.98,
+      "stability_ari": 0.7999,
+      "pam50_ari": 0.1302,
+      "pam50_nmi": 0.3154,
+      "cluster_sizes": {
+        "Cluster_0": 477,
+        "Cluster_1": 99,
+        "Cluster_2": 15,
+        "Cluster_3": 21
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 4,
+      "silhouette_score": 0.0896,
+      "davies_bouldin": 3.2752,
+      "calinski_harabasz": 34.61,
+      "stability_ari": 0.72,
+      "pam50_ari": 0.213,
+      "pam50_nmi": 0.315,
+      "cluster_sizes": {
+        "Cluster_0": 148,
+        "Cluster_1": 229,
+        "Cluster_2": 141,
+        "Cluster_3": 94
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 5,
+      "silhouette_score": 0.1073,
+      "davies_bouldin": 2.8786,
+      "calinski_harabasz": 35.72,
+      "stability_ari": 0.4062,
+      "pam50_ari": 0.2756,
+      "pam50_nmi": 0.3984,
+      "cluster_sizes": {
+        "Cluster_0": 113,
+        "Cluster_1": 46,
+        "Cluster_2": 92,
+        "Cluster_3": 204,
+        "Cluster_4": 157
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 5,
+      "silhouette_score": 0.0766,
+      "davies_bouldin": 3.0422,
+      "calinski_harabasz": 25.76,
+      "stability_ari": 0.4535,
+      "pam50_ari": 0.2232,
+      "pam50_nmi": 0.2977,
+      "cluster_sizes": {
+        "Cluster_0": 134,
+        "Cluster_1": 267,
+        "Cluster_2": 142,
+        "Cluster_3": 23,
+        "Cluster_4": 46
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 5,
+      "silhouette_score": 0.0777,
+      "davies_bouldin": 2.0872,
+      "calinski_harabasz": 26.18,
+      "stability_ari": 0.8166,
+      "pam50_ari": 0.1741,
+      "pam50_nmi": 0.3571,
+      "cluster_sizes": {
+        "Cluster_0": 441,
+        "Cluster_1": 98,
+        "Cluster_2": 21,
+        "Cluster_3": 37,
+        "Cluster_4": 15
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 5,
+      "silhouette_score": 0.1043,
+      "davies_bouldin": 2.9306,
+      "calinski_harabasz": 34.83,
+      "stability_ari": 0.7763,
+      "pam50_ari": 0.2595,
+      "pam50_nmi": 0.3876,
+      "cluster_sizes": {
+        "Cluster_0": 228,
+        "Cluster_1": 128,
+        "Cluster_2": 46,
+        "Cluster_3": 92,
+        "Cluster_4": 118
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 6,
+      "silhouette_score": 0.1131,
+      "davies_bouldin": 2.7581,
+      "calinski_harabasz": 34.49,
+      "stability_ari": 0.381,
+      "pam50_ari": 0.2605,
+      "pam50_nmi": 0.3552,
+      "cluster_sizes": {
+        "Cluster_0": 106,
+        "Cluster_1": 88,
+        "Cluster_2": 127,
+        "Cluster_3": 45,
+        "Cluster_4": 154,
+        "Cluster_5": 92
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 6,
+      "silhouette_score": 0.0941,
+      "davies_bouldin": 2.7549,
+      "calinski_harabasz": 27.96,
+      "stability_ari": 0.4417,
+      "pam50_ari": 0.2193,
+      "pam50_nmi": 0.3302,
+      "cluster_sizes": {
+        "Cluster_0": 267,
+        "Cluster_1": 46,
+        "Cluster_2": 142,
+        "Cluster_3": 23,
+        "Cluster_4": 96,
+        "Cluster_5": 38
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 6,
+      "silhouette_score": 0.0909,
+      "davies_bouldin": 2.4716,
+      "calinski_harabasz": 26.52,
+      "stability_ari": 0.6429,
+      "pam50_ari": 0.2221,
+      "pam50_nmi": 0.3598,
+      "cluster_sizes": {
+        "Cluster_0": 20,
+        "Cluster_1": 95,
+        "Cluster_2": 350,
+        "Cluster_3": 15,
+        "Cluster_4": 38,
+        "Cluster_5": 94
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 6,
+      "silhouette_score": 0.1046,
+      "davies_bouldin": 2.8419,
+      "calinski_harabasz": 32.62,
+      "stability_ari": 0.8115,
+      "pam50_ari": 0.2763,
+      "pam50_nmi": 0.3853,
+      "cluster_sizes": {
+        "Cluster_0": 180,
+        "Cluster_1": 106,
+        "Cluster_2": 107,
+        "Cluster_3": 92,
+        "Cluster_4": 82,
+        "Cluster_5": 45
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 7,
+      "silhouette_score": 0.1238,
+      "davies_bouldin": 2.5062,
+      "calinski_harabasz": 35.13,
+      "stability_ari": 0.3829,
+      "pam50_ari": 0.2056,
+      "pam50_nmi": 0.3617,
+      "cluster_sizes": {
+        "Cluster_0": 165,
+        "Cluster_1": 123,
+        "Cluster_2": 51,
+        "Cluster_3": 73,
+        "Cluster_4": 44,
+        "Cluster_5": 110,
+        "Cluster_6": 46
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 7,
+      "silhouette_score": 0.1028,
+      "davies_bouldin": 2.6394,
+      "calinski_harabasz": 27.6,
+      "stability_ari": 0.4726,
+      "pam50_ari": 0.2256,
+      "pam50_nmi": 0.3133,
+      "cluster_sizes": {
+        "Cluster_0": 142,
+        "Cluster_1": 46,
+        "Cluster_2": 219,
+        "Cluster_3": 23,
+        "Cluster_4": 96,
+        "Cluster_5": 38,
+        "Cluster_6": 48
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 7,
+      "silhouette_score": 0.1004,
+      "davies_bouldin": 2.4578,
+      "calinski_harabasz": 27.04,
+      "stability_ari": 0.5962,
+      "pam50_ari": 0.2253,
+      "pam50_nmi": 0.3441,
+      "cluster_sizes": {
+        "Cluster_0": 190,
+        "Cluster_1": 79,
+        "Cluster_2": 38,
+        "Cluster_3": 20,
+        "Cluster_4": 15,
+        "Cluster_5": 238,
+        "Cluster_6": 32
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 7,
+      "silhouette_score": 0.1059,
+      "davies_bouldin": 2.5992,
+      "calinski_harabasz": 31.36,
+      "stability_ari": 0.8388,
+      "pam50_ari": 0.2876,
+      "pam50_nmi": 0.3872,
+      "cluster_sizes": {
+        "Cluster_0": 127,
+        "Cluster_1": 107,
+        "Cluster_2": 51,
+        "Cluster_3": 132,
+        "Cluster_4": 45,
+        "Cluster_5": 53,
+        "Cluster_6": 97
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "K-Means",
+      "k": 8,
+      "silhouette_score": 0.1364,
+      "davies_bouldin": 2.3092,
+      "calinski_harabasz": 34.93,
+      "stability_ari": 0.3642,
+      "pam50_ari": 0.2156,
+      "pam50_nmi": 0.3575,
+      "cluster_sizes": {
+        "Cluster_0": 92,
+        "Cluster_1": 88,
+        "Cluster_2": 41,
+        "Cluster_3": 51,
+        "Cluster_4": 80,
+        "Cluster_5": 46,
+        "Cluster_6": 100,
+        "Cluster_7": 114
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Hierarchical (average)",
+      "k": 8,
+      "silhouette_score": 0.1123,
+      "davies_bouldin": 2.5045,
+      "calinski_harabasz": 27.65,
+      "stability_ari": 0.4811,
+      "pam50_ari": 0.2166,
+      "pam50_nmi": 0.3049,
+      "cluster_sizes": {
+        "Cluster_0": 96,
+        "Cluster_1": 46,
+        "Cluster_2": 219,
+        "Cluster_3": 46,
+        "Cluster_4": 96,
+        "Cluster_5": 38,
+        "Cluster_6": 48,
+        "Cluster_7": 23
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Spectral",
+      "k": 8,
+      "silhouette_score": 0.0972,
+      "davies_bouldin": 2.0393,
+      "calinski_harabasz": 25.64,
+      "stability_ari": 0.575,
+      "pam50_ari": 0.1699,
+      "pam50_nmi": 0.3227,
+      "cluster_sizes": {
+        "Cluster_0": 366,
+        "Cluster_1": 46,
+        "Cluster_2": 62,
+        "Cluster_3": 15,
+        "Cluster_4": 20,
+        "Cluster_5": 17,
+        "Cluster_6": 38,
+        "Cluster_7": 48
+      }
+    },
+    {
+      "strategy": "Similarity_Fusion",
+      "algorithm": "Consensus",
+      "k": 8,
+      "silhouette_score": 0.1233,
+      "davies_bouldin": 2.4543,
+      "calinski_harabasz": 33.75,
+      "stability_ari": 0.8579,
+      "pam50_ari": 0.2319,
+      "pam50_nmi": 0.3775,
+      "cluster_sizes": {
+        "Cluster_0": 75,
+        "Cluster_1": 152,
+        "Cluster_2": 128,
+        "Cluster_3": 51,
+        "Cluster_4": 57,
+        "Cluster_5": 42,
+        "Cluster_6": 61,
+        "Cluster_7": 46
+      }
+    }
+  ],
+  "results_3omics_summary": [
+    {
+      "k": 2,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.183,
+      "davies_bouldin": 2.0243,
+      "cluster_sizes": {
+        "Cluster_0": 226,
+        "Cluster_1": 515
+      }
+    },
+    {
+      "k": 3,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1667,
+      "davies_bouldin": 2.1366,
+      "cluster_sizes": {
+        "Cluster_0": 262,
+        "Cluster_1": 315,
+        "Cluster_2": 164
+      }
+    },
+    {
+      "k": 4,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1639,
+      "davies_bouldin": 2.0064,
+      "cluster_sizes": {
+        "Cluster_0": 144,
+        "Cluster_1": 275,
+        "Cluster_2": 218,
+        "Cluster_3": 104
+      }
+    },
+    {
+      "k": 5,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1494,
+      "davies_bouldin": 1.8855,
+      "cluster_sizes": {
+        "Cluster_0": 72,
+        "Cluster_1": 205,
+        "Cluster_2": 225,
+        "Cluster_3": 96,
+        "Cluster_4": 143
+      }
+    },
+    {
+      "k": 6,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1531,
+      "davies_bouldin": 1.9907,
+      "cluster_sizes": {
+        "Cluster_0": 114,
+        "Cluster_1": 67,
+        "Cluster_2": 139,
+        "Cluster_3": 220,
+        "Cluster_4": 108,
+        "Cluster_5": 93
+      }
+    },
+    {
+      "k": 7,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1569,
+      "davies_bouldin": 1.921,
+      "cluster_sizes": {
+        "Cluster_0": 135,
+        "Cluster_1": 64,
+        "Cluster_2": 71,
+        "Cluster_3": 102,
+        "Cluster_4": 89,
+        "Cluster_5": 70,
+        "Cluster_6": 210
+      }
+    },
+    {
+      "k": 8,
+      "algorithm": "K-Means (Early Fusion)",
+      "silhouette_score": 0.1531,
+      "davies_bouldin": 1.9955,
+      "cluster_sizes": {
+        "Cluster_0": 70,
+        "Cluster_1": 65,
+        "Cluster_2": 99,
+        "Cluster_3": 63,
+        "Cluster_4": 67,
+        "Cluster_5": 79,
+        "Cluster_6": 209,
+        "Cluster_7": 89
+      }
+    }
+  ],
+  "generated_figures": [
+    "results/figures\\pca_variance_scree.png",
+    "results/figures\\early_fusion_pca_2d.png",
+    "results/figures\\similarity_fusion_spectral_2d.png",
+    "results/figures\\clustering_metrics_comparison.png",
+    "results/figures\\pam50_cross_tabulation.png",
+    "results/figures\\consensus_clustering_heatmap.png"
+  ],
+  "cluster_assignments_file": "data/processed\\cluster_assignments_4omics.csv"
+}

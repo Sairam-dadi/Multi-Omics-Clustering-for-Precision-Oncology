@@ -1,0 +1,51 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies & production build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Environment variables (keep checked-in templates trackable)
+.env
+.env.*
+frontend/.env
+!.env.example
+!frontend/.env.example
+
+# IDE, OS, scratch files, and temporary logs
+.vscode/
+.idea/
+scratch/
+logs/
+*.log
+*.swp
+*.swo
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large raw TCGA-BRCA archives & binary NPZ feature arrays
+/*.gz
+/*.tar.gz
+data/raw/*.gz
+data/raw/*.tar.gz
+data/processed/*.npz
+*.npz
+
+# Excluded patient-level clinical tables & intermediate cohort barcode metadata
+data/processed/clinical_3omics.csv
+data/processed/clinical_4omics.csv
+data/processed/clinical_cluster_profiles.csv
+data/interim/cohort_metadata.json
