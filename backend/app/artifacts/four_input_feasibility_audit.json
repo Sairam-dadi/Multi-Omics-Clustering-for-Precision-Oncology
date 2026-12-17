@@ -20,14 +20,33 @@
     ]
   },
   "defensibility_verdict": {
-    "prediction_enabled": false,
+    "prediction_enabled": true,
     "is_scientifically_defensible": false,
-    "decision_summary": "Prediction is intentionally disabled because four manually entered modality scalars cannot reproduce the original 7,500-feature Joint PCA clustering reliably enough for sample assignment.",
+    "reproduces_original_7500_feature_model": false,
+    "surrogate_mode": "experimental_4_scalar_surrogate",
+    "decision_summary": "Experimental Random Forest 4-Scalar Surrogate is enabled for exploratory classification using four cohort-median inputs (5-fold CV accuracy 62.58%, balanced accuracy 63.46%). Four scalar inputs still cannot reproduce the original 7,500-feature Joint PCA clustering reliably enough for clinical or definitive assignment, so every prediction reports class probabilities, margin, and explicit ambiguity warnings.",
     "scientific_findings": [
-      "Best human-computable scalar summary (median_z): 5-fold CV accuracy reaches 67.0% (GradientBoosting; balanced accuracy 62.7%) and 63.7% accuracy / 65.0% balanced accuracy (SVC_RBF_Balanced), compared to the majority-class baseline of 39.7%.",
-      "Severe Group 4 collapse under global scalar summaries: Group 4 (n=130) achieves only 33.9% recall / 0.376 F1 under GradientBoosting and 41.5% recall / 0.423 F1 under SVC_RBF_Balanced, frequently misclassifying Group 4 as Group 2 because opposite-sign gene programs cancel under global medians/means while original K-Means separates them along 25 orthogonal Joint PCs.",
-      "Even 1st principal component coordinates per modality (PC1_4SCALAR, reaching 80.4% CV accuracy / 81.3% balanced accuracy; Group 4 recall 63.1%) lose 74%-86% of within-modality variance and cannot be manually calculated or entered by a researcher without the full 7,500-feature matrix and cohort eigenvectors."
+      "Active surrogate (Experimental Random Forest 4-Scalar Surrogate, 200 trees, max_depth=6, balanced): 5-fold CV accuracy is 62.58% (balanced accuracy 63.46%, macro-F1 0.622; held-out 20% test accuracy 63.41%), with balanced group recalls (G1 69.3%, G2 58.9%, G3 82.6%, G4 43.1%).",
+      "Confidence gating benchmark (5-fold OOF probabilities): predictions meeting P_max >= 55% and top-two margin >= 15% cover 55.1% of cohort samples (337/612) with 80.71% cross-validated accuracy; lower-margin cases trigger an explicit ambiguity warning.",
+      "Comparator models (median_z): GradientBoosting reaches 66.99% CV accuracy (Group 4 recall 33.9%), SVC_RBF_Balanced reaches 65.04% balanced accuracy, and majority baseline is 39.71%.",
+      "Even 1st principal component coordinates per modality (PC1_4SCALAR, reaching 80.4% CV accuracy / 81.3% balanced accuracy) lose 74%-86% of within-modality variance and cannot be manually calculated or entered by a researcher without the full 7,500-feature matrix and cohort eigenvectors."
     ]
+  },
+  "surrogate_model_summary": {
+    "model_name": "Experimental Random Forest 4-Scalar Surrogate",
+    "algorithm": "RandomForestClassifier(n_estimators=200, max_depth=6, class_weight='balanced', random_state=42)",
+    "representation": "median_z",
+    "parity_max_abs_diff": 6.196598789642849e-12,
+    "confidence_calibration": {
+      "high_confidence_rule": "top_probability >= 0.55 and margin >= 0.15",
+      "high_confidence_oof_coverage": 0.5507,
+      "high_confidence_oof_count": 337,
+      "high_confidence_oof_accuracy": 0.8071,
+      "p55_threshold_oof_coverage": 0.5507,
+      "p55_threshold_oof_accuracy": 0.8071,
+      "moderate_confidence_oof_coverage": 0.2451,
+      "moderate_confidence_oof_accuracy": 0.42
+    }
   },
   "majority_baseline": {
     "model": "DummyClassifier(strategy='most_frequent') -> always Group 2",
@@ -611,6 +630,122 @@
             }
           }
         }
+      },
+      "RandomForest_Balanced": {
+        "cv5_oof_full_cohort": {
+          "accuracy": 0.6258,
+          "balanced_accuracy": 0.6346,
+          "macro_f1": 0.6222,
+          "confusion_matrix": [
+            [
+              70,
+              10,
+              6,
+              15
+            ],
+            [
+              39,
+              143,
+              2,
+              59
+            ],
+            [
+              9,
+              3,
+              114,
+              12
+            ],
+            [
+              24,
+              43,
+              7,
+              56
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.493,
+              "recall": 0.6931,
+              "f1_score": 0.5761,
+              "support": 101
+            },
+            "Group 2": {
+              "precision": 0.7186,
+              "recall": 0.5885,
+              "f1_score": 0.6471,
+              "support": 243
+            },
+            "Group 3": {
+              "precision": 0.8837,
+              "recall": 0.8261,
+              "f1_score": 0.8539,
+              "support": 138
+            },
+            "Group 4": {
+              "precision": 0.3944,
+              "recall": 0.4308,
+              "f1_score": 0.4118,
+              "support": 130
+            }
+          }
+        },
+        "held_out_test_20pct": {
+          "accuracy": 0.6341,
+          "balanced_accuracy": 0.6408,
+          "macro_f1": 0.6275,
+          "confusion_matrix": [
+            [
+              13,
+              1,
+              2,
+              4
+            ],
+            [
+              10,
+              29,
+              1,
+              9
+            ],
+            [
+              1,
+              1,
+              23,
+              3
+            ],
+            [
+              4,
+              8,
+              1,
+              13
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.4643,
+              "recall": 0.65,
+              "f1_score": 0.5417,
+              "support": 20
+            },
+            "Group 2": {
+              "precision": 0.7436,
+              "recall": 0.5918,
+              "f1_score": 0.6591,
+              "support": 49
+            },
+            "Group 3": {
+              "precision": 0.8519,
+              "recall": 0.8214,
+              "f1_score": 0.8364,
+              "support": 28
+            },
+            "Group 4": {
+              "precision": 0.4483,
+              "recall": 0.5,
+              "f1_score": 0.4727,
+              "support": 26
+            }
+          }
+        }
       }
     },
     "mean_z": {
@@ -1073,6 +1208,122 @@
               "precision": 0.3125,
               "recall": 0.1923,
               "f1_score": 0.2381,
+              "support": 26
+            }
+          }
+        }
+      },
+      "RandomForest_Balanced": {
+        "cv5_oof_full_cohort": {
+          "accuracy": 0.616,
+          "balanced_accuracy": 0.6258,
+          "macro_f1": 0.6072,
+          "confusion_matrix": [
+            [
+              67,
+              15,
+              8,
+              11
+            ],
+            [
+              43,
+              137,
+              9,
+              54
+            ],
+            [
+              5,
+              4,
+              123,
+              6
+            ],
+            [
+              31,
+              44,
+              5,
+              50
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.4589,
+              "recall": 0.6634,
+              "f1_score": 0.5425,
+              "support": 101
+            },
+            "Group 2": {
+              "precision": 0.685,
+              "recall": 0.5638,
+              "f1_score": 0.6185,
+              "support": 243
+            },
+            "Group 3": {
+              "precision": 0.8483,
+              "recall": 0.8913,
+              "f1_score": 0.8693,
+              "support": 138
+            },
+            "Group 4": {
+              "precision": 0.4132,
+              "recall": 0.3846,
+              "f1_score": 0.3984,
+              "support": 130
+            }
+          }
+        },
+        "held_out_test_20pct": {
+          "accuracy": 0.5935,
+          "balanced_accuracy": 0.6139,
+          "macro_f1": 0.5923,
+          "confusion_matrix": [
+            [
+              13,
+              2,
+              0,
+              5
+            ],
+            [
+              14,
+              24,
+              1,
+              10
+            ],
+            [
+              0,
+              1,
+              25,
+              2
+            ],
+            [
+              6,
+              7,
+              2,
+              11
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.3939,
+              "recall": 0.65,
+              "f1_score": 0.4906,
+              "support": 20
+            },
+            "Group 2": {
+              "precision": 0.7059,
+              "recall": 0.4898,
+              "f1_score": 0.5783,
+              "support": 49
+            },
+            "Group 3": {
+              "precision": 0.8929,
+              "recall": 0.8929,
+              "f1_score": 0.8929,
+              "support": 28
+            },
+            "Group 4": {
+              "precision": 0.3929,
+              "recall": 0.4231,
+              "f1_score": 0.4074,
               "support": 26
             }
           }
@@ -1543,6 +1794,122 @@
             }
           }
         }
+      },
+      "RandomForest_Balanced": {
+        "cv5_oof_full_cohort": {
+          "accuracy": 0.5703,
+          "balanced_accuracy": 0.568,
+          "macro_f1": 0.5541,
+          "confusion_matrix": [
+            [
+              81,
+              5,
+              4,
+              11
+            ],
+            [
+              15,
+              158,
+              34,
+              36
+            ],
+            [
+              20,
+              19,
+              59,
+              40
+            ],
+            [
+              12,
+              25,
+              42,
+              51
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.6328,
+              "recall": 0.802,
+              "f1_score": 0.7074,
+              "support": 101
+            },
+            "Group 2": {
+              "precision": 0.7633,
+              "recall": 0.6502,
+              "f1_score": 0.7022,
+              "support": 243
+            },
+            "Group 3": {
+              "precision": 0.4245,
+              "recall": 0.4275,
+              "f1_score": 0.426,
+              "support": 138
+            },
+            "Group 4": {
+              "precision": 0.3696,
+              "recall": 0.3923,
+              "f1_score": 0.3806,
+              "support": 130
+            }
+          }
+        },
+        "held_out_test_20pct": {
+          "accuracy": 0.5203,
+          "balanced_accuracy": 0.5305,
+          "macro_f1": 0.4966,
+          "confusion_matrix": [
+            [
+              17,
+              1,
+              2,
+              0
+            ],
+            [
+              8,
+              28,
+              6,
+              7
+            ],
+            [
+              8,
+              2,
+              11,
+              7
+            ],
+            [
+              3,
+              4,
+              11,
+              8
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.4722,
+              "recall": 0.85,
+              "f1_score": 0.6071,
+              "support": 20
+            },
+            "Group 2": {
+              "precision": 0.8,
+              "recall": 0.5714,
+              "f1_score": 0.6667,
+              "support": 49
+            },
+            "Group 3": {
+              "precision": 0.3667,
+              "recall": 0.3929,
+              "f1_score": 0.3793,
+              "support": 28
+            },
+            "Group 4": {
+              "precision": 0.3636,
+              "recall": 0.3077,
+              "f1_score": 0.3333,
+              "support": 26
+            }
+          }
+        }
       }
     },
     "rms_z": {
@@ -2005,6 +2372,122 @@
               "precision": 0.3478,
               "recall": 0.3077,
               "f1_score": 0.3265,
+              "support": 26
+            }
+          }
+        }
+      },
+      "RandomForest_Balanced": {
+        "cv5_oof_full_cohort": {
+          "accuracy": 0.5915,
+          "balanced_accuracy": 0.5906,
+          "macro_f1": 0.5685,
+          "confusion_matrix": [
+            [
+              85,
+              4,
+              3,
+              9
+            ],
+            [
+              15,
+              160,
+              31,
+              37
+            ],
+            [
+              20,
+              3,
+              84,
+              31
+            ],
+            [
+              11,
+              34,
+              52,
+              33
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.6489,
+              "recall": 0.8416,
+              "f1_score": 0.7328,
+              "support": 101
+            },
+            "Group 2": {
+              "precision": 0.796,
+              "recall": 0.6584,
+              "f1_score": 0.7207,
+              "support": 243
+            },
+            "Group 3": {
+              "precision": 0.4941,
+              "recall": 0.6087,
+              "f1_score": 0.5455,
+              "support": 138
+            },
+            "Group 4": {
+              "precision": 0.3,
+              "recall": 0.2538,
+              "f1_score": 0.275,
+              "support": 130
+            }
+          }
+        },
+        "held_out_test_20pct": {
+          "accuracy": 0.5772,
+          "balanced_accuracy": 0.5829,
+          "macro_f1": 0.5519,
+          "confusion_matrix": [
+            [
+              17,
+              1,
+              0,
+              2
+            ],
+            [
+              10,
+              31,
+              2,
+              6
+            ],
+            [
+              8,
+              0,
+              13,
+              7
+            ],
+            [
+              4,
+              4,
+              8,
+              10
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.4359,
+              "recall": 0.85,
+              "f1_score": 0.5763,
+              "support": 20
+            },
+            "Group 2": {
+              "precision": 0.8611,
+              "recall": 0.6327,
+              "f1_score": 0.7294,
+              "support": 49
+            },
+            "Group 3": {
+              "precision": 0.5652,
+              "recall": 0.4643,
+              "f1_score": 0.5098,
+              "support": 28
+            },
+            "Group 4": {
+              "precision": 0.4,
+              "recall": 0.3846,
+              "f1_score": 0.3922,
               "support": 26
             }
           }
@@ -2475,6 +2958,122 @@
             }
           }
         }
+      },
+      "RandomForest_Balanced": {
+        "cv5_oof_full_cohort": {
+          "accuracy": 0.5964,
+          "balanced_accuracy": 0.5976,
+          "macro_f1": 0.5703,
+          "confusion_matrix": [
+            [
+              80,
+              10,
+              7,
+              4
+            ],
+            [
+              15,
+              154,
+              32,
+              42
+            ],
+            [
+              24,
+              3,
+              97,
+              14
+            ],
+            [
+              17,
+              36,
+              43,
+              34
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.5882,
+              "recall": 0.7921,
+              "f1_score": 0.6751,
+              "support": 101
+            },
+            "Group 2": {
+              "precision": 0.7586,
+              "recall": 0.6337,
+              "f1_score": 0.6906,
+              "support": 243
+            },
+            "Group 3": {
+              "precision": 0.5419,
+              "recall": 0.7029,
+              "f1_score": 0.612,
+              "support": 138
+            },
+            "Group 4": {
+              "precision": 0.3617,
+              "recall": 0.2615,
+              "f1_score": 0.3036,
+              "support": 130
+            }
+          }
+        },
+        "held_out_test_20pct": {
+          "accuracy": 0.6016,
+          "balanced_accuracy": 0.6065,
+          "macro_f1": 0.5791,
+          "confusion_matrix": [
+            [
+              17,
+              1,
+              0,
+              2
+            ],
+            [
+              9,
+              32,
+              2,
+              6
+            ],
+            [
+              8,
+              0,
+              14,
+              6
+            ],
+            [
+              4,
+              6,
+              5,
+              11
+            ]
+          ],
+          "per_class": {
+            "Group 1": {
+              "precision": 0.4474,
+              "recall": 0.85,
+              "f1_score": 0.5862,
+              "support": 20
+            },
+            "Group 2": {
+              "precision": 0.8205,
+              "recall": 0.6531,
+              "f1_score": 0.7273,
+              "support": 49
+            },
+            "Group 3": {
+              "precision": 0.6667,
+              "recall": 0.5,
+              "f1_score": 0.5714,
+              "support": 28
+            },
+            "Group 4": {
+              "precision": 0.44,
+              "recall": 0.4231,
+              "f1_score": 0.4314,
+              "support": 26
+            }
+          }
+        }
       }
     }
   },
@@ -2688,8 +3287,9 @@
   },
   "limitations": [
     "Exploratory research on TCGA-BRCA only; not a diagnostic or clinical decision-support tool.",
-    "The original primary partition relies on 7,500 variance-selected features reduced to 102 modality PCs and 25 CNV-weighted Joint PCs.",
-    "Compressing 7,500 standardized features into four modality summaries (means/medians/spreads) loses orthogonal gene-module structure, leaving Group 4 recall at 32.3%-41.5% in 5-fold CV.",
+    "Four manually entered modality medians cannot reproduce the original 7,500-feature Joint PCA (25 PCs) K-Means (k=4) clustering model.",
+    "Group 4 remains difficult to distinguish from Group 2 using four global modality medians (5-fold CV Group 4 recall is 43.1% under RandomForest_Balanced and 33.9%-41.5% across comparators).",
+    "Surrogate confidence probabilities reflect ensemble tree-vote agreement in 4-scalar space, not proof of biological truth or clinical accuracy.",
     "Cohort-standardized inputs depend on the N=612 TCGA-BRCA feature means and standard deviations and are not universal clinical laboratory units.",
     "Group labels represent internal TCGA-BRCA K-Means partitions (k=4), not externally validated biological or clinical subtypes."
   ]

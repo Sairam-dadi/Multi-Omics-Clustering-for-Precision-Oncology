@@ -100,16 +100,37 @@ class PredictorInputDefinition(BaseModel):
     negative_values_note: str
 
 
+class GroupProbabilityItem(BaseModel):
+    group: str
+    original_cluster_label: str
+    probability: float
+    percentage: float
+
+
+class PredictorDemoPreset(BaseModel):
+    id: str
+    label: str
+    intended_group: str
+    original_cluster_label: str
+    values: Dict[str, float]
+    verified_exported_prediction: str
+    verified_oof_cv_correct: bool
+    source_note: str
+
+
 class PatientPredictorMetadataResponse(BaseModel):
     research_status: str
     target_partition: str
     target_partition_label: str
     prediction_enabled: bool
     is_scientifically_defensible: bool
+    reproduces_original_7500_feature_model: bool = False
     decision_summary: str
     scientific_findings: List[str]
     cohort_summary: Dict[str, Any]
     inputs: List[PredictorInputDefinition]
+    surrogate_model: Optional[Dict[str, Any]] = None
+    demo_presets: List[PredictorDemoPreset] = []
     majority_baseline: Dict[str, Any]
     aggregate_benchmarks: Dict[str, Any]
     pc1_theoretical_upper_bound: Dict[str, Any]
@@ -127,6 +148,18 @@ class PatientPredictorResponse(BaseModel):
     prediction_method: str
     message: str
     explanation: str
+    probabilities: Dict[str, float] = {}
+    probability_percentages: Dict[str, float] = {}
+    group_probabilities: List[GroupProbabilityItem] = []
+    top_probability: Optional[float] = None
+    top_probability_pct: Optional[float] = None
+    second_best_group: Optional[str] = None
+    probability_margin: Optional[float] = None
+    probability_margin_pct: Optional[float] = None
+    confidence_level: Optional[str] = None
+    low_confidence_warning: bool = False
+    ambiguity_warning: Optional[str] = None
+    confidence_note: str = ""
     validation_summary: Dict[str, Optional[float]]
     limitations: List[str]
 
