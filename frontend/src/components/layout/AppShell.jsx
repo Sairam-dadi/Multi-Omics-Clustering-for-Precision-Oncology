@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   Menu,
   RotateCcw,
+  SlidersHorizontal,
   X,
 } from 'lucide-react'
 import { usePartition } from '../../context/PartitionContext.jsx'
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { to: '/validation', label: 'Validation', icon: CheckCircle2 },
   { to: '/reports', label: 'Reports & Downloads', icon: FileDown },
   { to: '/about', label: 'About & Methodology', icon: Info },
+  { to: '/patient-predictor', label: 'Patient Predictor', icon: SlidersHorizontal },
 ]
 
 export const PERSISTENT_FOOTER_TEXT =

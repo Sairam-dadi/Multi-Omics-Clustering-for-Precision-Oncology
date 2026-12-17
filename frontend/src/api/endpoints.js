@@ -1,4 +1,4 @@
-import { apiFetchJson, getFileDownloadUrl } from './client.js'
+import { apiFetchJson, apiPostJson, getFileDownloadUrl } from './client.js'
 
 const VALID_PARTITIONS = new Set(['cnv_weighted', 'equal_variance'])
 
@@ -111,6 +111,14 @@ export async function fetchVerifiedLimitations(partition = 'cnv_weighted', optio
   }
 
   return { available: false, sourceEndpoint: null, limitations: null }
+}
+
+export async function fetchPatientPredictorMetadata(options = {}) {
+  return apiFetchJson('/api/patient-predictor/metadata', options)
+}
+
+export async function submitPatientPredictorPrediction(payload, options = {}) {
+  return apiPostJson('/api/patient-predictor/predict', payload, options)
 }
 
 export { getFileDownloadUrl }

@@ -15,6 +15,7 @@ from backend.app.routers import (
     health,
     markers,
     metadata,
+    patient_predictor,
     survival,
     validation,
 )
@@ -38,7 +39,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "OPTIONS"],
+        allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["*"],
     )
 
@@ -70,6 +71,7 @@ def create_app() -> FastAPI:
     application.include_router(markers.router)
     application.include_router(validation.router)
     application.include_router(files.router)
+    application.include_router(patient_predictor.router)
 
     return application
 

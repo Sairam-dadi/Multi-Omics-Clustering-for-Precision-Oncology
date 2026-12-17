@@ -11,6 +11,7 @@ import CandidateMarkersPage from './pages/CandidateMarkersPage.jsx'
 import ValidationPage from './pages/ValidationPage.jsx'
 import ReportsDownloadsPage from './pages/ReportsDownloadsPage.jsx'
 import AboutMethodologyPage from './pages/AboutMethodologyPage.jsx'
+import PatientPredictorPage from './pages/PatientPredictorPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function RoutedPages() {
@@ -29,6 +30,7 @@ function RoutedPages() {
         <Route path="/validation" element={<ValidationPage />} />
         <Route path="/reports" element={<ReportsDownloadsPage />} />
         <Route path="/about" element={<AboutMethodologyPage />} />
+        <Route path="/patient-predictor" element={<PatientPredictorPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </ErrorBoundary>
